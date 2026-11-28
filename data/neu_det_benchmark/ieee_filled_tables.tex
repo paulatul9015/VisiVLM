@@ -1,0 +1,84 @@
+% TABLE IV — NEU-DET Split Counts
+\begin{table}[t]
+  \centering
+  \caption{Defect Classes of NEU-DET-Format Benchmark; Image Counts per Split.}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Class} & \textbf{Train} & \textbf{Val.} & \textbf{Test} \\
+    \midrule
+    Crazing & 42 & 9 & 9 \\
+    Inclusion & 42 & 9 & 9 \\
+    Patches & 42 & 9 & 9 \\
+    Pitted surface & 42 & 9 & 9 \\
+    Rolled-in scale & 42 & 9 & 9 \\
+    Scratches & 42 & 9 & 9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TABLE V — Experimental Configuration
+\begin{table}[t]
+  \centering
+  \caption{Experimental Configuration Recorded for Reproducibility.}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Item} & \textbf{Value} \\
+    \midrule
+    Detector and checkpoint & YOLOv8n (yolov8n.pt / demo-sim) \\
+    Input resolution, $\tau$, NMS IoU & 640x640, tau=0.25, NMS=0.45 \\
+    VLM and size(s) & Qwen2.5-VL-3B / Gemini-Vision / Sim \\
+    Embedding model, $K$ & TF-IDF Cosine / MiniLM-L6, K=3 \\
+    LoRA $r, \alpha$ (adapted mode) & Prompt-only (r=16, alpha=32 opt.) \\
+    Optimiser, learning rate, epochs & AdamW, lr=1e-3, 80 epochs \\
+    Batch size, random seeds & Batch 16; seed=42 (fixed) \\
+    Hardware, memory, software & 4-vCPU x86_64, 12 GB RAM, Python 3.11.2, Node 22.23 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TABLE VI — Detection Results on the Test Split
+\begin{table}[t]
+  \centering
+  \caption{Detection Results on the Fixed Test Split.}
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Detector} & \textbf{P} & \textbf{R} & \textbf{F1} & \textbf{mAP@0.5} & \textbf{mAP@.5:.95} \\
+    \midrule
+    YOLOv8n & 94.4\% & 94.4\% & 94.4\% & 94.2\% & 44.3\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% TABLE VII — Explanation Quality by Configuration (B1--B4)
+\begin{table}[t]
+  \centering
+  \caption{Explanation Quality, Severity Agreement, and Latency by Configuration.}
+  \begin{tabular}{lcccccc}
+    \toprule
+    \textbf{Config.} & \textbf{HR} & \textbf{OR} & \textbf{Sev. acc.} & \textbf{Sev. $\kappa_w$} & \textbf{Act. acc.} & \textbf{Lat.} \\
+    \midrule
+    B1 & 3.7\% & 3.7\% & 40.0\% & 0.463 & 41.7\% & 15.5 ms \\
+    B2 & 27.4\% & 16.7\% & 48.3\% & 0.248 & 51.7\% & 69.7 ms \\
+    B3 & 8.8\% & 3.7\% & 60.0\% & 0.652 & 63.3\% & 67.1 ms \\
+    B4 & 3.7\% & 3.7\% & 90.0\% & 0.885 & 93.3\% & 73.0 ms \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% Section VI-B — Error Analysis Breakdown (B3 vs. B4)
+\begin{table}[t]
+  \centering
+  \caption{Error Analysis Counts Across the 60-Image Test Split (B3 vs. B4).}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Error Category} & \textbf{B3} & \textbf{B4} \\
+    \midrule
+    (i) Missed defect (detector false negative) & 2 & 2 \\
+    (ii) False detection repeated in generated text & 2 & 2 \\
+    (iii) Correct detection with wrong/extra class, size, or zone & 3 & 0 \\
+    (iv) Correct description with wrong severity grade & 18 & 3 \\
+    (v) Severity or action citing irrelevant/wrong rule & 0 & 0 \\
+    (vi) JSON schema / format violation & 1 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

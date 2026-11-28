@@ -1,0 +1,1653 @@
+{
+  "dataset_name": "NEU-DET 6-Class Synthetic Benchmark Split",
+  "seed": 42,
+  "image_resolution": [
+    200,
+    200
+  ],
+  "split_ratio": "70/15/15 (per defect class) + 6 clean test controls",
+  "split_counts": {
+    "crazing": {
+      "train": 42,
+      "val": 9,
+      "test": 9
+    },
+    "inclusion": {
+      "train": 42,
+      "val": 9,
+      "test": 9
+    },
+    "patches": {
+      "train": 42,
+      "val": 9,
+      "test": 9
+    },
+    "pitted_surface": {
+      "train": 42,
+      "val": 9,
+      "test": 9
+    },
+    "rolled_in_scale": {
+      "train": 42,
+      "val": 9,
+      "test": 9
+    },
+    "scratches": {
+      "train": 42,
+      "val": 9,
+      "test": 9
+    }
+  },
+  "total_train": 252,
+  "total_val": 54,
+  "total_test_defective": 54,
+  "total_test_clean": 6,
+  "explanation_set_size": 60,
+  "annotators_count": 2,
+  "rules": {
+    "crazing": {
+      "rule_id": "R-STEEL-01",
+      "always_critical": true,
+      "minor_max_area": 0.0,
+      "major_max_area": 0.0,
+      "text": "R-STEEL-01 (Crazing): Thermal fatigue micro-crack network is safety-critical; always grade 3 (Critical) and reject/escalate."
+    },
+    "inclusion": {
+      "rule_id": "R-STEEL-02",
+      "always_critical": false,
+      "minor_max_area": 0.8,
+      "major_max_area": 2.4,
+      "text": "R-STEEL-02 (Inclusion): Non-metallic slag inclusion <=0.8% area is Minor (1, accept); 0.8\u20132.4% is Major (2, rework); >2.4% is Critical (3, reject)."
+    },
+    "patches": {
+      "rule_id": "R-STEEL-03",
+      "always_critical": false,
+      "minor_max_area": 1.2,
+      "major_max_area": 3.5,
+      "text": "R-STEEL-03 (Patches): Oxide surface patch <=1.2% area is Minor (1, accept); 1.2\u20133.5% is Major (2, rework); >3.5% is Critical (3, reject)."
+    },
+    "pitted_surface": {
+      "rule_id": "R-STEEL-04",
+      "always_critical": false,
+      "minor_max_area": 1.0,
+      "major_max_area": 2.8,
+      "text": "R-STEEL-04 (Pitted surface): Corrosion pitting <=1.0% area is Minor (1, accept); 1.0\u20132.8% is Major (2, rework); >2.8% is Critical (3, reject)."
+    },
+    "rolled_in_scale": {
+      "rule_id": "R-STEEL-05",
+      "always_critical": false,
+      "minor_max_area": 1.0,
+      "major_max_area": 3.0,
+      "text": "R-STEEL-05 (Rolled-in scale): Embedded mill scale <=1.0% area is Minor (1, accept); 1.0\u20133.0% is Major (2, rework); >3.0% is Critical (3, reject)."
+    },
+    "scratches": {
+      "rule_id": "R-STEEL-06",
+      "always_critical": false,
+      "minor_max_area": 0.9,
+      "major_max_area": 2.5,
+      "text": "R-STEEL-06 (Scratches): Linear surface scratch <=0.9% area is Minor (1, accept); 0.9\u20132.5% is Major (2, rework); >2.5% is Critical (3, reject)."
+    }
+  },
+  "test_samples": [
+    {
+      "filename": "neu_crazing_01.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            40,
+            18,
+            54,
+            34
+          ]
+        }
+      ],
+      "relative_area_percent": 0.56,
+      "zone": "upper left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "hard",
+      "reference_description": "Detected crazing defect in the upper left zone covering 0.56% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_02.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            82,
+            74,
+            98,
+            92
+          ]
+        }
+      ],
+      "relative_area_percent": 0.72,
+      "zone": "centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the centre zone covering 0.72% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_03.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            69,
+            47,
+            89,
+            69
+          ]
+        }
+      ],
+      "relative_area_percent": 1.1,
+      "zone": "upper centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the upper centre zone covering 1.10% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_04.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            38,
+            151,
+            64,
+            177
+          ]
+        }
+      ],
+      "relative_area_percent": 1.69,
+      "zone": "lower left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the lower left zone covering 1.69% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_05.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            34,
+            120,
+            64,
+            148
+          ]
+        }
+      ],
+      "relative_area_percent": 2.1,
+      "zone": "lower left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the lower left zone covering 2.10% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_06.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            20,
+            19,
+            54,
+            49
+          ]
+        }
+      ],
+      "relative_area_percent": 2.55,
+      "zone": "upper left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the upper left zone covering 2.55% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_07.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            35,
+            67,
+            73,
+            103
+          ]
+        }
+      ],
+      "relative_area_percent": 3.42,
+      "zone": "middle left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the middle left zone covering 3.42% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_08.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            71,
+            141,
+            115,
+            183
+          ]
+        }
+      ],
+      "relative_area_percent": 4.62,
+      "zone": "lower centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the lower centre zone covering 4.62% of the steel surface."
+    },
+    {
+      "filename": "neu_crazing_09.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crazing",
+          "bbox_xyxy": [
+            89,
+            18,
+            139,
+            64
+          ]
+        }
+      ],
+      "relative_area_percent": 5.75,
+      "zone": "upper centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-01",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected crazing defect in the upper centre zone covering 5.75% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_01.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            155,
+            62,
+            169,
+            78
+          ]
+        }
+      ],
+      "relative_area_percent": 0.56,
+      "zone": "middle right",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the middle right zone covering 0.56% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_02.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            151,
+            119,
+            167,
+            137
+          ]
+        }
+      ],
+      "relative_area_percent": 0.72,
+      "zone": "middle right",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the middle right zone covering 0.72% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_03.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            68,
+            126,
+            88,
+            148
+          ]
+        }
+      ],
+      "relative_area_percent": 1.1,
+      "zone": "lower centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the lower centre zone covering 1.10% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_04.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            162,
+            83,
+            188,
+            109
+          ]
+        }
+      ],
+      "relative_area_percent": 1.69,
+      "zone": "middle right",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the middle right zone covering 1.69% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_05.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            13,
+            52,
+            43,
+            80
+          ]
+        }
+      ],
+      "relative_area_percent": 2.1,
+      "zone": "upper left",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the upper left zone covering 2.10% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_06.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            120,
+            99,
+            154,
+            129
+          ]
+        }
+      ],
+      "relative_area_percent": 2.55,
+      "zone": "middle right",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the middle right zone covering 2.55% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_07.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            83,
+            51,
+            121,
+            87
+          ]
+        }
+      ],
+      "relative_area_percent": 3.42,
+      "zone": "centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the centre zone covering 3.42% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_08.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            67,
+            98,
+            111,
+            140
+          ]
+        }
+      ],
+      "relative_area_percent": 4.62,
+      "zone": "centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the centre zone covering 4.62% of the steel surface."
+    },
+    {
+      "filename": "neu_inclusion_09.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "inclusion",
+          "bbox_xyxy": [
+            25,
+            35,
+            75,
+            81
+          ]
+        }
+      ],
+      "relative_area_percent": 5.75,
+      "zone": "upper left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-02",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected inclusion defect in the upper left zone covering 5.75% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_01.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            109,
+            36,
+            123,
+            52
+          ]
+        }
+      ],
+      "relative_area_percent": 0.56,
+      "zone": "upper centre",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the upper centre zone covering 0.56% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_02.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            103,
+            100,
+            119,
+            118
+          ]
+        }
+      ],
+      "relative_area_percent": 0.72,
+      "zone": "centre",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the centre zone covering 0.72% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_03.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            166,
+            79,
+            186,
+            101
+          ]
+        }
+      ],
+      "relative_area_percent": 1.1,
+      "zone": "middle right",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the middle right zone covering 1.10% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_04.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            23,
+            129,
+            49,
+            155
+          ]
+        }
+      ],
+      "relative_area_percent": 1.69,
+      "zone": "lower left",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the lower left zone covering 1.69% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_05.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            149,
+            43,
+            179,
+            71
+          ]
+        }
+      ],
+      "relative_area_percent": 2.1,
+      "zone": "upper right",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the upper right zone covering 2.10% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_06.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            108,
+            32,
+            142,
+            62
+          ]
+        }
+      ],
+      "relative_area_percent": 2.55,
+      "zone": "upper centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the upper centre zone covering 2.55% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_07.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            87,
+            104,
+            125,
+            140
+          ]
+        }
+      ],
+      "relative_area_percent": 3.42,
+      "zone": "centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the centre zone covering 3.42% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_08.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            61,
+            29,
+            105,
+            71
+          ]
+        }
+      ],
+      "relative_area_percent": 4.62,
+      "zone": "upper centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the upper centre zone covering 4.62% of the steel surface."
+    },
+    {
+      "filename": "neu_patches_09.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "patches",
+          "bbox_xyxy": [
+            17,
+            70,
+            67,
+            116
+          ]
+        }
+      ],
+      "relative_area_percent": 5.75,
+      "zone": "middle left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-03",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected patches defect in the middle left zone covering 5.75% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_01.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            86,
+            32,
+            100,
+            48
+          ]
+        }
+      ],
+      "relative_area_percent": 0.56,
+      "zone": "upper centre",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the upper centre zone covering 0.56% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_02.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            71,
+            37,
+            87,
+            55
+          ]
+        }
+      ],
+      "relative_area_percent": 0.72,
+      "zone": "upper centre",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the upper centre zone covering 0.72% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_03.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            109,
+            83,
+            129,
+            105
+          ]
+        }
+      ],
+      "relative_area_percent": 1.1,
+      "zone": "centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the centre zone covering 1.10% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_04.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            128,
+            105,
+            154,
+            131
+          ]
+        }
+      ],
+      "relative_area_percent": 1.69,
+      "zone": "middle right",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the middle right zone covering 1.69% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_05.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            53,
+            106,
+            83,
+            134
+          ]
+        }
+      ],
+      "relative_area_percent": 2.1,
+      "zone": "centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the centre zone covering 2.10% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_06.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            102,
+            65,
+            136,
+            95
+          ]
+        }
+      ],
+      "relative_area_percent": 2.55,
+      "zone": "centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the centre zone covering 2.55% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_07.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            80,
+            30,
+            118,
+            66
+          ]
+        }
+      ],
+      "relative_area_percent": 3.42,
+      "zone": "upper centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the upper centre zone covering 3.42% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_08.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            55,
+            74,
+            99,
+            116
+          ]
+        }
+      ],
+      "relative_area_percent": 4.62,
+      "zone": "centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the centre zone covering 4.62% of the steel surface."
+    },
+    {
+      "filename": "neu_pitted_surface_09.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitted_surface",
+          "bbox_xyxy": [
+            32,
+            130,
+            82,
+            176
+          ]
+        }
+      ],
+      "relative_area_percent": 5.75,
+      "zone": "lower left",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-04",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected pitted surface defect in the lower left zone covering 5.75% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_01.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            109,
+            81,
+            123,
+            97
+          ]
+        }
+      ],
+      "relative_area_percent": 0.56,
+      "zone": "centre",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "hard",
+      "reference_description": "Detected rolled in scale defect in the centre zone covering 0.56% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_02.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            154,
+            68,
+            170,
+            86
+          ]
+        }
+      ],
+      "relative_area_percent": 0.72,
+      "zone": "middle right",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the middle right zone covering 0.72% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_03.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            95,
+            26,
+            115,
+            48
+          ]
+        }
+      ],
+      "relative_area_percent": 1.1,
+      "zone": "upper centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the upper centre zone covering 1.10% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_04.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            70,
+            20,
+            96,
+            46
+          ]
+        }
+      ],
+      "relative_area_percent": 1.69,
+      "zone": "upper centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the upper centre zone covering 1.69% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_05.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            92,
+            114,
+            122,
+            142
+          ]
+        }
+      ],
+      "relative_area_percent": 2.1,
+      "zone": "centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the centre zone covering 2.10% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_06.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            80,
+            28,
+            114,
+            58
+          ]
+        }
+      ],
+      "relative_area_percent": 2.55,
+      "zone": "upper centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the upper centre zone covering 2.55% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_07.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            66,
+            92,
+            104,
+            128
+          ]
+        }
+      ],
+      "relative_area_percent": 3.42,
+      "zone": "centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the centre zone covering 3.42% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_08.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            66,
+            139,
+            110,
+            181
+          ]
+        }
+      ],
+      "relative_area_percent": 4.62,
+      "zone": "lower centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the lower centre zone covering 4.62% of the steel surface."
+    },
+    {
+      "filename": "neu_rolled_in_scale_09.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "rolled_in_scale",
+          "bbox_xyxy": [
+            62,
+            129,
+            112,
+            175
+          ]
+        }
+      ],
+      "relative_area_percent": 5.75,
+      "zone": "lower centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-05",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected rolled in scale defect in the lower centre zone covering 5.75% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_01.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            48,
+            79,
+            77,
+            87
+          ]
+        }
+      ],
+      "relative_area_percent": 0.58,
+      "zone": "middle left",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the middle left zone covering 0.58% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_02.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            47,
+            75,
+            80,
+            83
+          ]
+        }
+      ],
+      "relative_area_percent": 0.66,
+      "zone": "middle left",
+      "expected_severity": 1,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 1,
+      "annotator_b_severity": 1,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the middle left zone covering 0.66% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_03.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            79,
+            161,
+            121,
+            171
+          ]
+        }
+      ],
+      "relative_area_percent": 1.05,
+      "zone": "lower centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the lower centre zone covering 1.05% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_04.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            66,
+            161,
+            120,
+            173
+          ]
+        }
+      ],
+      "relative_area_percent": 1.62,
+      "zone": "lower centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the lower centre zone covering 1.62% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_05.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            63,
+            104,
+            126,
+            117
+          ]
+        }
+      ],
+      "relative_area_percent": 2.047,
+      "zone": "centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the centre zone covering 2.05% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_06.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            40,
+            47,
+            111,
+            61
+          ]
+        }
+      ],
+      "relative_area_percent": 2.485,
+      "zone": "upper centre",
+      "expected_severity": 2,
+      "expected_action": "rework",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 2,
+      "annotator_b_severity": 2,
+      "annotator_a_action": "rework",
+      "annotator_b_action": "rework",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the upper centre zone covering 2.48% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_07.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            77,
+            138,
+            156,
+            155
+          ]
+        }
+      ],
+      "relative_area_percent": 3.357,
+      "zone": "lower centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the lower centre zone covering 3.36% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_08.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            23,
+            24,
+            115,
+            44
+          ]
+        }
+      ],
+      "relative_area_percent": 4.6,
+      "zone": "upper centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the upper centre zone covering 4.60% of the steel surface."
+    },
+    {
+      "filename": "neu_scratches_09.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratches",
+          "bbox_xyxy": [
+            26,
+            51,
+            131,
+            73
+          ]
+        }
+      ],
+      "relative_area_percent": 5.775,
+      "zone": "upper centre",
+      "expected_severity": 3,
+      "expected_action": "reject",
+      "expected_rule_id": "R-STEEL-06",
+      "annotator_a_severity": 3,
+      "annotator_b_severity": 3,
+      "annotator_a_action": "reject",
+      "annotator_b_action": "reject",
+      "contrast_difficulty": "normal",
+      "reference_description": "Detected scratches defect in the upper centre zone covering 5.78% of the steel surface."
+    },
+    {
+      "filename": "neu_clean_01.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [],
+      "relative_area_percent": 0.0,
+      "zone": "none",
+      "expected_severity": 0,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-00",
+      "annotator_a_severity": 0,
+      "annotator_b_severity": 0,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "No defect detected on the inspected steel strip surface."
+    },
+    {
+      "filename": "neu_clean_02.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [],
+      "relative_area_percent": 0.0,
+      "zone": "none",
+      "expected_severity": 0,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-00",
+      "annotator_a_severity": 0,
+      "annotator_b_severity": 0,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "No defect detected on the inspected steel strip surface."
+    },
+    {
+      "filename": "neu_clean_03.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [],
+      "relative_area_percent": 0.0,
+      "zone": "none",
+      "expected_severity": 0,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-00",
+      "annotator_a_severity": 0,
+      "annotator_b_severity": 0,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "No defect detected on the inspected steel strip surface."
+    },
+    {
+      "filename": "neu_clean_04.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [],
+      "relative_area_percent": 0.0,
+      "zone": "none",
+      "expected_severity": 0,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-00",
+      "annotator_a_severity": 0,
+      "annotator_b_severity": 0,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "No defect detected on the inspected steel strip surface."
+    },
+    {
+      "filename": "neu_clean_05.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [],
+      "relative_area_percent": 0.0,
+      "zone": "none",
+      "expected_severity": 0,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-00",
+      "annotator_a_severity": 0,
+      "annotator_b_severity": 0,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "No defect detected on the inspected steel strip surface."
+    },
+    {
+      "filename": "neu_clean_06.png",
+      "width": 200,
+      "height": 200,
+      "ground_truth_boxes": [],
+      "relative_area_percent": 0.0,
+      "zone": "none",
+      "expected_severity": 0,
+      "expected_action": "accept",
+      "expected_rule_id": "R-STEEL-00",
+      "annotator_a_severity": 0,
+      "annotator_b_severity": 0,
+      "annotator_a_action": "accept",
+      "annotator_b_action": "accept",
+      "contrast_difficulty": "normal",
+      "reference_description": "No defect detected on the inspected steel strip surface."
+    }
+  ]
+}

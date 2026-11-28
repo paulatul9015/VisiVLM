@@ -10,12 +10,14 @@ Launch locally via:
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import List, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
+from fastapi.staticfiles import StaticFiles
 
 from app.schemas import (
     BatchInspectionResponse,
@@ -26,6 +28,9 @@ from app.schemas import (
 from app.services import InspectionService
 
 load_dotenv()
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+DIST_DIR = ROOT_DIR / "dist"
 
 app = FastAPI(
     title="Multi-Modal Vision-Language Industrial Defect Inspection API",
@@ -44,7 +49,61 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+if (DIST_DIR / "assets").is_dir():
+    app.mount("/assets", StaticFiles(directory=str(DIST_DIR / "assets")), name="assets")
+
 service = InspectionService()
+
+
+@app.get("/", include_in_schema=False)
+def root() -> Response:
+    index_html = DIST_DIR / "index.html"
+    if index_html.is_file():
+        return FileResponse(index_html, media_type="text/html")
+    html = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VisiLang QA — Industrial Defect Inspection API</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 48px 20px; }
+    .card { max-width: 640px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 32px; }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 0 0 20px; color: #475569; font-size: 14px; line-height: 1.5; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; }
+    a { display: inline-block; padding: 9px 14px; border-radius: 6px; text-decoration: none; font-size: 13px; font-weight: 500; border: 1px solid #cbd5e1; color: #0f172a; }
+    a.primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>VisiLang QA — FastAPI Inspection Service</h1>
+    <p>The Python FastAPI backend is live. Use Swagger UI below to run live inspections, or deploy with the Node runtime (<code>npm install --include=dev &amp;&amp; npm run build</code> / <code>npm start</code>) to serve the full React dashboard.</p>
+    <div class="links">
+      <a class="primary" href="/docs">Open Swagger API Docs (/docs)</a>
+      <a href="/health">Health Check (/health)</a>
+      <a href="/samples">Sample Specimens (/samples)</a>
+      <a href="/rules">Inspection Rules (/rules)</a>
+      <a href="/ieee/filled-pdf">Filled IEEE Paper PDF</a>
+    </div>
+  </div>
+</body>
+</html>"""
+    return HTMLResponse(content=html)
+
+
+@app.get("/ieee/filled-pdf")
+def download_filled_ieee_pdf() -> FileResponse:
+    pdf_path = ROOT_DIR / "public" / "assets" / "aistudio" / "IEEE_Paper_Filled_Defect_Inspection.pdf"
+    if not pdf_path.is_file():
+        raise HTTPException(status_code=404, detail="Filled IEEE Paper PDF not found.")
+    return FileResponse(
+        pdf_path,
+        media_type="application/pdf",
+        filename="IEEE_Paper_Filled_Defect_Inspection.pdf",
+    )
 
 
 @app.get("/health")

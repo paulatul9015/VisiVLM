@@ -2,8 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, Play } from 'lucide-react';
 import { buildLatexTable } from '../lib/metrics';
 import type { EvaluationSummary } from '../types/inspection';
+import { IeeeFilledPanel } from './IeeeFilledPanel';
 
 export function EvaluationTab() {
+  const [evalView, setEvalView] = useState<'ieee' | 'section5'>('ieee');
   const [iouThreshold, setIouThreshold] = useState<number>(0.5);
   const [confidenceThreshold, setConfidenceThreshold] = useState<number>(0.25);
   const [summary, setSummary] = useState<EvaluationSummary | null>(null);
@@ -64,8 +66,45 @@ export function EvaluationTab() {
 
   return (
     <div className="space-y-6">
-      {/* Ablation & Threshold Control Bar (Paper Section 5.5) */}
-      <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-5 lg:flex-row lg:items-end lg:justify-between">
+      {/* Sub-view Switcher: IEEE Filled Paper Tables vs. Interactive Section 5 Suite */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div className="inline-flex rounded-md border border-slate-200 bg-white p-0.5">
+          <button
+            type="button"
+            onClick={() => setEvalView('ieee')}
+            className={`rounded px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+              evalView === 'ieee'
+                ? 'bg-slate-900 text-white'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+            }`}
+          >
+            IEEE Paper Filled Results (Tables IV–VII &amp; PDF)
+          </button>
+          <button
+            type="button"
+            onClick={() => setEvalView('section5')}
+            className={`rounded px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+              evalView === 'section5'
+                ? 'bg-slate-900 text-white'
+                : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+            }`}
+          >
+            Interactive Section 5 Ablation Suite
+          </button>
+        </div>
+        <span className="font-mono text-xs text-slate-500">
+          {evalView === 'ieee'
+            ? 'NEU-DET 6-Class Protocol · Seed 42'
+            : 'Multi-Domain SOP Ablation · Interactive IoU / T'}
+        </span>
+      </div>
+
+      {evalView === 'ieee' ? (
+        <IeeeFilledPanel />
+      ) : (
+        <>
+          {/* Ablation & Threshold Control Bar (Paper Section 5.5) */}
+          <div className="flex flex-col gap-4 rounded-lg border border-slate-200 bg-white p-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="flex flex-wrap items-end gap-6">
           <div>
             <label htmlFor="iou-slider" className="block text-xs font-medium text-slate-700">
@@ -517,6 +556,8 @@ export function EvaluationTab() {
               </table>
             </div>
           </div>
+        </>
+      )}
         </>
       )}
     </div>

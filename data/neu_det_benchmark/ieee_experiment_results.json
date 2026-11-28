@@ -1,0 +1,182 @@
+{
+  "generated_at": "2026-11-28T07:49:05.508Z",
+  "dataset_summary": {
+    "name": "NEU-DET 6-Class Synthetic Benchmark Split",
+    "split_ratio": "70/15/15 (per defect class) + 6 clean test controls",
+    "total_images": 366,
+    "total_train": 252,
+    "total_val": 54,
+    "total_test_defective": 54,
+    "total_test_clean": 6,
+    "explanation_set_size": 60,
+    "annotators_count": 2,
+    "annotator_severity_kappa_w": 0.9509,
+    "annotator_action_kappa": 0.8493,
+    "split_counts": {
+      "crazing": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+      },
+      "inclusion": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+      },
+      "patches": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+      },
+      "pitted_surface": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+      },
+      "rolled_in_scale": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+      },
+      "scratches": {
+        "train": 42,
+        "val": 9,
+        "test": 9
+      }
+    }
+  },
+  "table_v_config": {
+    "detector_checkpoint": "YOLOv8n (yolov8n.pt / demo-sim)",
+    "input_res_tau_nms": "640x640, tau=0.25, NMS=0.45",
+    "vlm_and_sizes": "Qwen2.5-VL-3B / Gemini-Vision / Sim",
+    "embedding_model_k": "TF-IDF Cosine / MiniLM-L6, K=3",
+    "lora_r_alpha": "Prompt-only (r=16, alpha=32 opt.)",
+    "optimiser_lr_epochs": "AdamW, lr=1e-3, 80 epochs",
+    "batch_size_seeds": "Batch 16; seed=42 (fixed)",
+    "hardware_software": "4-vCPU x86_64, 12 GB RAM, Python 3.11.2, Node 22.23"
+  },
+  "table_vi_detection": {
+    "detector": "YOLOv8n",
+    "precision": 0.9444,
+    "recall": 0.9444,
+    "f1": 0.9444,
+    "map_50": 0.9424,
+    "map_50_95": 0.4432
+  },
+  "table_vii_configs": [
+    {
+      "config": "B1",
+      "label": "Detector only (canned template)",
+      "hr_pct": 3.7,
+      "or_pct": 3.7,
+      "severity_accuracy_pct": 40,
+      "severity_kappa_w": 0.4627,
+      "action_accuracy_pct": 41.7,
+      "action_macro_f1": 0.3426,
+      "latency_mean_ms": 15.5,
+      "latency_p95_ms": 17,
+      "t_det_ms": 15.1,
+      "t_ret_ms": 0,
+      "t_gen_ms": 0.4,
+      "t_ver_ms": 0,
+      "verifier_flags": 0,
+      "verifier_regenerations": 0,
+      "human_review_escalations": 0
+    },
+    {
+      "config": "B2",
+      "label": "VLM alone (ungrounded)",
+      "hr_pct": 27.4,
+      "or_pct": 16.7,
+      "severity_accuracy_pct": 48.3,
+      "severity_kappa_w": 0.2476,
+      "action_accuracy_pct": 51.7,
+      "action_macro_f1": 0.499,
+      "latency_mean_ms": 69.7,
+      "latency_p95_ms": 80.6,
+      "t_det_ms": 0,
+      "t_ret_ms": 0,
+      "t_gen_ms": 69.7,
+      "t_ver_ms": 0,
+      "verifier_flags": 0,
+      "verifier_regenerations": 0,
+      "human_review_escalations": 0
+    },
+    {
+      "config": "B3",
+      "label": "Grounded, no rules",
+      "hr_pct": 8.8,
+      "or_pct": 3.7,
+      "severity_accuracy_pct": 60,
+      "severity_kappa_w": 0.6521,
+      "action_accuracy_pct": 63.3,
+      "action_macro_f1": 0.6241,
+      "latency_mean_ms": 67.1,
+      "latency_p95_ms": 73.9,
+      "t_det_ms": 15.1,
+      "t_ret_ms": 0,
+      "t_gen_ms": 51.9,
+      "t_ver_ms": 0,
+      "verifier_flags": 0,
+      "verifier_regenerations": 0,
+      "human_review_escalations": 0
+    },
+    {
+      "config": "B4",
+      "label": "Full (grounded + rules + verifier)",
+      "hr_pct": 3.7,
+      "or_pct": 3.7,
+      "severity_accuracy_pct": 90,
+      "severity_kappa_w": 0.8853,
+      "action_accuracy_pct": 93.3,
+      "action_macro_f1": 0.9332,
+      "latency_mean_ms": 73,
+      "latency_p95_ms": 78,
+      "t_det_ms": 15.1,
+      "t_ret_ms": 2.3,
+      "t_gen_ms": 53,
+      "t_ver_ms": 2.6,
+      "verifier_flags": 3,
+      "verifier_regenerations": 3,
+      "human_review_escalations": 0
+    }
+  ],
+  "error_analysis": [
+    {
+      "category_id": "(i)",
+      "description": "Missed defect (detector false negative)",
+      "b3_count": 2,
+      "b4_count": 2
+    },
+    {
+      "category_id": "(ii)",
+      "description": "False detection repeated in generated text",
+      "b3_count": 2,
+      "b4_count": 2
+    },
+    {
+      "category_id": "(iii)",
+      "description": "Correct detection with wrong/extra class, size, or zone",
+      "b3_count": 3,
+      "b4_count": 0
+    },
+    {
+      "category_id": "(iv)",
+      "description": "Correct description with wrong severity grade",
+      "b3_count": 18,
+      "b4_count": 3
+    },
+    {
+      "category_id": "(v)",
+      "description": "Severity or action citing irrelevant/wrong rule",
+      "b3_count": 0,
+      "b4_count": 0
+    },
+    {
+      "category_id": "(vi)",
+      "description": "JSON schema / format violation",
+      "b3_count": 1,
+      "b4_count": 0
+    }
+  ]
+}

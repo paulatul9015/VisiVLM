@@ -18,6 +18,12 @@ import {
   computeSemanticSimilarity,
   evaluateSopSeverity,
 } from './src/lib/metrics';
+import {
+  buildIeeeLatexTables,
+  runIeeeBenchmarkProtocol,
+  type NeuBenchmarkManifest,
+} from './src/lib/ieeeMetrics';
+import { generateFilledIeeePdf } from './src/lib/ieeePdfFiller';
 import type {
   BatchRow,
   ClassMetric,
@@ -648,6 +654,7 @@ const ALLOWED_PROJECT_FILES: Array<{ path: string; group: string; language: stri
   { path: 'core/report_generator.py', group: 'Core ML Pipeline', language: 'python' },
   { path: 'ui/dashboard.py', group: 'Streamlit UI', language: 'python' },
   { path: 'scripts/generate_sample_data.py', group: 'Scripts & Training', language: 'python' },
+  { path: 'scripts/generate_neu_det_dataset.py', group: 'Scripts & Training', language: 'python' },
   { path: 'scripts/train_yolo.py', group: 'Scripts & Training', language: 'python' },
   { path: 'tests/test_pipeline.py', group: 'Test Suite', language: 'python' },
 ];
@@ -1255,6 +1262,74 @@ async function startServer() {
     }
   });
 
+  app.post('/api/ieee/evaluate', (_req, res) => {
+    try {
+      const manifestPath = path.join(ROOT_DIR, 'data', 'neu_det_benchmark', 'manifest.json');
+      if (!fs.existsSync(manifestPath)) {
+        res.status(404).json({
+          error: 'NEU-DET benchmark manifest not found. Run scripts/generate_neu_det_dataset.py first.',
+        });
+        return;
+      }
+      const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as NeuBenchmarkManifest;
+      const results = runIeeeBenchmarkProtocol(manifest);
+      const latex = buildIeeeLatexTables(results);
+      res.json({
+        results,
+        latex,
+        filled_pdf_url: '/api/ieee/filled-pdf',
+      });
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'IEEE benchmark evaluation failed.';
+      res.status(500).json({ error: message });
+    }
+  });
+
+  app.get('/api/ieee/filled-pdf', async (_req, res) => {
+    try {
+      const filledPath = path.join(
+        ROOT_DIR,
+        'public',
+        'assets',
+        'aistudio',
+        'IEEE_Paper_Filled_Defect_Inspection.pdf',
+      );
+      const sourcePath = path.join(
+        ROOT_DIR,
+        'public',
+        'assets',
+        'aistudio',
+        'IEEE_Paper_Draft_Defect_Inspection_a6c8b10b.pdf',
+      );
+      const manifestPath = path.join(ROOT_DIR, 'data', 'neu_det_benchmark', 'manifest.json');
+
+      let pdfBuffer: Buffer;
+      if (fs.existsSync(filledPath)) {
+        pdfBuffer = fs.readFileSync(filledPath);
+      } else {
+        if (!fs.existsSync(sourcePath) || !fs.existsSync(manifestPath)) {
+          res.status(404).json({ error: 'Source IEEE PDF or NEU-DET manifest missing.' });
+          return;
+        }
+        const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8')) as NeuBenchmarkManifest;
+        const results = runIeeeBenchmarkProtocol(manifest);
+        const bytes = await generateFilledIeeePdf(sourcePath, results);
+        pdfBuffer = Buffer.from(bytes);
+        fs.writeFileSync(filledPath, pdfBuffer);
+      }
+
+      res.setHeader('Content-Type', 'application/pdf');
+      res.setHeader(
+        'Content-Disposition',
+        'attachment; filename="IEEE_Paper_Filled_Defect_Inspection.pdf"',
+      );
+      res.send(pdfBuffer);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to generate filled IEEE PDF.';
+      res.status(500).json({ error: message });
+    }
+  });
+
   app.get('/api/rules', (_req, res) => {
     try {
       const { raw, parsed } = loadRules();
@@ -1322,11 +1397,14 @@ async function startServer() {
     });
   });
 
-  const isProd = process.env.NODE_ENV === 'production' && fs.existsSync(path.join(ROOT_DIR, 'dist'));
+  const distDir = path.join(ROOT_DIR, 'dist');
+  const isProd =
+    (process.env.NODE_ENV === 'production' || Boolean(process.env.RENDER)) &&
+    fs.existsSync(path.join(distDir, 'index.html'));
   if (isProd) {
-    app.use(express.static(path.join(ROOT_DIR, 'dist')));
+    app.use(express.static(distDir));
     app.get('*', (_req, res) => {
-      res.sendFile(path.join(ROOT_DIR, 'dist', 'index.html'));
+      res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
     const vite = await createViteServer({
