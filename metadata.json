@@ -1,0 +1,6 @@
+{
+  "name": "VisiLang QA — Industrial Defect Inspection",
+  "description": "Multi-Modal Vision-Language Architecture for Automated Industrial Defect Inspection combining YOLOv8 localization, SOP context fusion, VLM root-cause reasoning, and SCOPUS research benchmarking.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

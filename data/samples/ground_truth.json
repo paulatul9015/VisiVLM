@@ -1,0 +1,218 @@
+{
+  "dataset": "VisiLang-QA Synthetic Industrial Benchmark v1.0",
+  "image_size": [
+    480,
+    320
+  ],
+  "classes": [
+    "scratch",
+    "crack",
+    "dent",
+    "missing_component",
+    "stain",
+    "pitting",
+    "solder_bridge"
+  ],
+  "samples": [
+    {
+      "filename": "metal_scratch_01.png",
+      "title": "Brushed Aluminum Housing \u2014 Linear Abrasion Scratch",
+      "category": "metal_surface",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "scratch",
+          "bbox_xyxy": [
+            120,
+            118,
+            325,
+            178
+          ]
+        }
+      ],
+      "expected_severity": "critical",
+      "expected_action": "reject",
+      "sample_query": "Is this scratch acceptable for an automotive outer casing?",
+      "reference_explanation": "Localized linear scratch in the center region of brushed metal surface caused by abrasive particulate on conveyor guide rails; exceeds Class-A automotive outer casing tolerance and requires reject."
+    },
+    {
+      "filename": "metal_crack_01.png",
+      "title": "Cast Alloy Bracket \u2014 Fatigue Surface Crack",
+      "category": "metal_surface",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crack",
+          "bbox_xyxy": [
+            173,
+            80,
+            287,
+            252
+          ]
+        }
+      ],
+      "expected_severity": "critical",
+      "expected_action": "reject",
+      "sample_query": "Assess structural integrity and batch disposition for this casting.",
+      "reference_explanation": "Localized structural crack in the center region of cast metal surface caused by residual thermal stress during cooling; always_critical zero-tolerance defect requiring immediate reject."
+    },
+    {
+      "filename": "metal_dent_01.png",
+      "title": "Stamped Steel Panel \u2014 Impact Indentation Dent",
+      "category": "metal_surface",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "dent",
+          "bbox_xyxy": [
+            198,
+            130,
+            282,
+            194
+          ]
+        }
+      ],
+      "expected_severity": "major",
+      "expected_action": "rework",
+      "sample_query": "Can this stamped sheet metal panel be buffed or reworked?",
+      "reference_explanation": "Localized dent indentation in the center region caused by mechanical impact during stamping ejection; moderate deformation routed to rework and gripper calibration."
+    },
+    {
+      "filename": "metal_pitting_01.png",
+      "title": "Machined Flange \u2014 Corrosion Pitting Cluster",
+      "category": "metal_surface",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "pitting",
+          "bbox_xyxy": [
+            217,
+            115,
+            304,
+            192
+          ]
+        }
+      ],
+      "expected_severity": "critical",
+      "expected_action": "reject",
+      "sample_query": "Does this pitting cluster fail salt-spray coating adhesion requirements?",
+      "reference_explanation": "Localized pitting corrosion cluster in the center region caused by chloride coolant residue or entrapped casting gas porosity; exceeds 3.5% area and requires reject."
+    },
+    {
+      "filename": "metal_clean_01.png",
+      "title": "Anodized Chassis Plate \u2014 Nominal Clean Pass",
+      "category": "metal_surface",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [],
+      "expected_severity": "none",
+      "expected_action": "pass",
+      "sample_query": "Confirm whether this anodized surface meets Class-A release standards.",
+      "reference_explanation": "No defect detected across the inspected metal surface frame; surface texture uniformity remains within nominal tolerances and is cleared to pass."
+    },
+    {
+      "filename": "pcb_missing_ic_01.png",
+      "title": "Controller PCB \u2014 Unpopulated U2 IC Footprint",
+      "category": "pcb_assembly",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "missing_component",
+          "bbox_xyxy": [
+            206,
+            112,
+            304,
+            198
+          ]
+        }
+      ],
+      "expected_severity": "critical",
+      "expected_action": "reject",
+      "sample_query": "Evaluate IPC-A-610 compliance for this SMT controller board.",
+      "reference_explanation": "Localized missing component defect in the center region of PCB assembly caused by SMT pick-and-place nozzle vacuum loss; always_critical failure under IPC-A-610 requiring reject."
+    },
+    {
+      "filename": "pcb_solder_bridge_01.png",
+      "title": "Controller PCB \u2014 Fine-Pitch IC Solder Bridge",
+      "category": "pcb_assembly",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "solder_bridge",
+          "bbox_xyxy": [
+            228,
+            176,
+            276,
+            204
+          ]
+        }
+      ],
+      "expected_severity": "critical",
+      "expected_action": "rework",
+      "sample_query": "Identify electrical short hazards along U2 bottom leads.",
+      "reference_explanation": "Localized solder bridge in the center region shorting adjacent IC leads caused by excessive solder paste deposition; always_critical electrical short hazard routed to rework."
+    },
+    {
+      "filename": "pcb_clean_01.png",
+      "title": "Controller PCB \u2014 Verified IPC-A-610 Pass",
+      "category": "pcb_assembly",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [],
+      "expected_severity": "none",
+      "expected_action": "pass",
+      "sample_query": "Verify component placement and solder joint integrity.",
+      "reference_explanation": "No defect detected across the inspected PCB assembly; solder joints and component alignment remain within IPC-A-610 tolerances and pass inspection."
+    },
+    {
+      "filename": "bottle_stain_01.png",
+      "title": "Polymer Container Wall \u2014 Lubricant Residue Stain",
+      "category": "textile_bottle",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "stain",
+          "bbox_xyxy": [
+            207,
+            127,
+            303,
+            203
+          ]
+        }
+      ],
+      "expected_severity": "critical",
+      "expected_action": "reject",
+      "sample_query": "Is this residue acceptable for food-contact packaging?",
+      "reference_explanation": "Localized surface stain in the center region caused by lubricant mist drip or incomplete ultrasonic wash cycle; exceeds contamination tolerance for food-contact containers and requires reject."
+    },
+    {
+      "filename": "bottle_crack_01.png",
+      "title": "Glass Vessel \u2014 Vertical Wall Fracture Crack",
+      "category": "textile_bottle",
+      "width": 480,
+      "height": 320,
+      "ground_truth_boxes": [
+        {
+          "defect_class": "crack",
+          "bbox_xyxy": [
+            198,
+            66,
+            260,
+            236
+          ]
+        }
+      ],
+      "expected_severity": "critical",
+      "expected_action": "reject",
+      "sample_query": "Evaluate pressure containment safety for this glass container.",
+      "reference_explanation": "Localized glass wall crack in the center region indicating thermal shock or impact stress; always_critical pressure containment failure requiring immediate reject."
+    }
+  ]
+}

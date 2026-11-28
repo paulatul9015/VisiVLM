@@ -1,0 +1,187 @@
+# Industrial Standard Operating Procedure (SOP) Rule Base R
+# Multi-Modal Vision-Language Architecture for Automated Industrial Defect Inspection
+# Authors: Atul Pal, Sparsh Mavi, Tushar Malhotra (Guide) — Galgotias University
+# Aligned with Section 3.4 (Rule Base R), Section 3.5 (minor/major/critical; pass/rework/reject/escalate),
+# and Section 3.6 (Deterministic always_critical Severity Post-Check).
+
+version: "2.0.0"
+standard_reference: "ISO 9001:2015 / IPC-A-610H / ASTM A480"
+default_confidence_threshold: 0.25
+
+categories:
+  metal_surface:
+    display_name: "Metal Surface & Castings (NEU-DET / ASTM A480)"
+    standard: "ASTM A480 / Automotive Class-A Exterior"
+    surface_criticality: "high"
+    max_acceptable_defects: 1
+    defects:
+      scratch:
+        description: "Linear abrasive surface score penetrating anodized or brushed steel finish."
+        always_critical: false
+        max_area_percent: 0.8
+        max_aspect_ratio: 6.0
+        severity_thresholds:
+          minor_max_area: 1.00
+          major_max_area: 6.00
+        default_action:
+          minor: "pass"
+          major: "rework"
+          critical: "reject"
+        sop_notes: "Cosmetic hairline scratches under 1.0% relative area on non-visible zones may pass or be polished; Class-A outer casings exceeding 6.0% area require rejection."
+      crack:
+        description: "Structural surface fracture or fatigue fissure propagating across alloy grain."
+        always_critical: true
+        max_area_percent: 0.0
+        max_aspect_ratio: 10.0
+        severity_thresholds:
+          minor_max_area: 0.05
+          major_max_area: 0.20
+        default_action:
+          minor: "escalate"
+          major: "reject"
+          critical: "reject"
+        sop_notes: "Zero-tolerance structural defect (always_critical). Any confirmed crack triggers deterministic critical escalation and immediate lot quarantine."
+      dent:
+        description: "Localized plastic deformation or impact indentation on stamped sheet or casting."
+        always_critical: false
+        max_area_percent: 2.0
+        max_aspect_ratio: 3.5
+        severity_thresholds:
+          minor_max_area: 1.50
+          major_max_area: 4.50
+        default_action:
+          minor: "pass"
+          major: "rework"
+          critical: "reject"
+        sop_notes: "Shallow dents under 1.5% area outside mating flanges pass; moderate indentations up to 4.5% area route to mechanical rework."
+      pitting:
+        description: "Localized corrosion cavities or casting gas porosity clusters."
+        always_critical: false
+        max_area_percent: 0.5
+        max_aspect_ratio: 3.0
+        severity_thresholds:
+          minor_max_area: 0.50
+          major_max_area: 3.50
+        default_action:
+          minor: "rework"
+          major: "escalate"
+          critical: "reject"
+        sop_notes: "Clustered pitting compromises coating adhesion and corrosion resistance under salt-spray testing; areas above 3.5% require rejection."
+      inclusion:
+        description: "Non-metallic slag or oxide inclusion embedded in rolled steel strip (NEU-DET)."
+        always_critical: false
+        max_area_percent: 0.6
+        max_aspect_ratio: 4.0
+        severity_thresholds:
+          minor_max_area: 0.60
+          major_max_area: 2.50
+        default_action:
+          minor: "rework"
+          major: "escalate"
+          critical: "reject"
+        sop_notes: "Surface inclusions act as stress risers during cold forming; inspect rolling mill descaling nozzles."
+      crazing:
+        description: "Fine network of surface micro-cracks across rolled steel strip (NEU-DET)."
+        always_critical: true
+        max_area_percent: 0.0
+        max_aspect_ratio: 5.0
+        severity_thresholds:
+          minor_max_area: 0.10
+          major_max_area: 0.50
+        default_action:
+          minor: "escalate"
+          major: "reject"
+          critical: "reject"
+        sop_notes: "Zero-tolerance fatigue network (always_critical). Reject strip coil and audit annealing temperature."
+
+  pcb_assembly:
+    display_name: "PCB & Electronic Assembly (VisA / IPC-A-610)"
+    standard: "IPC-A-610 Class 2 / Class 3"
+    surface_criticality: "critical"
+    max_acceptable_defects: 0
+    defects:
+      missing_component:
+        description: "Unpopulated SMD footprint, absent IC package, or tombstoned passive component."
+        always_critical: true
+        max_area_percent: 0.0
+        max_aspect_ratio: 3.0
+        severity_thresholds:
+          minor_max_area: 0.05
+          major_max_area: 0.25
+        default_action:
+          minor: "rework"
+          major: "rework"
+          critical: "reject"
+        sop_notes: "Mandatory functional failure under IPC-A-610 (always_critical). Quarantine board and route to SMT rework or scrap if pad lifted."
+      solder_bridge:
+        description: "Unintended conductive solder short spanning adjacent IC leads or copper traces."
+        always_critical: true
+        max_area_percent: 0.0
+        max_aspect_ratio: 5.0
+        severity_thresholds:
+          minor_max_area: 0.05
+          major_max_area: 0.20
+        default_action:
+          minor: "rework"
+          major: "rework"
+          critical: "rework"
+        sop_notes: "Electrical short hazard (always_critical). Route immediately for hot-air/wick rework followed by automated optical re-inspection (AOI)."
+      scratch:
+        description: "Solder mask abrasion exposing bare copper trace or ground plane."
+        always_critical: false
+        max_area_percent: 0.4
+        max_aspect_ratio: 8.0
+        severity_thresholds:
+          minor_max_area: 0.40
+          major_max_area: 1.50
+        default_action:
+          minor: "rework"
+          major: "escalate"
+          critical: "reject"
+        sop_notes: "Exposed copper traces require conformal coating touch-up; severed conductors require board rejection."
+
+  textile_bottle:
+    display_name: "Multi-Object Packaging & Containers (VisA / ISO 2859-1)"
+    standard: "ASTM D5430 / ISO 2859-1 AQL 1.0"
+    surface_criticality: "medium"
+    max_acceptable_defects: 1
+    defects:
+      stain:
+        description: "Surface contamination, lubricant residue, dye bleed, or foreign particulate deposit."
+        always_critical: false
+        max_area_percent: 1.0
+        max_aspect_ratio: 3.5
+        severity_thresholds:
+          minor_max_area: 1.00
+          major_max_area: 3.50
+        default_action:
+          minor: "pass"
+          major: "rework"
+          critical: "reject"
+        sop_notes: "Food-contact containers have zero tolerance for contamination; exterior polymer stains under 3.5% area may be re-washed."
+      crack:
+        description: "Glass wall fracture, bottle neck chip, or torn structural seam."
+        always_critical: true
+        max_area_percent: 0.0
+        max_aspect_ratio: 8.0
+        severity_thresholds:
+          minor_max_area: 0.05
+          major_max_area: 0.25
+        default_action:
+          minor: "reject"
+          major: "reject"
+          critical: "reject"
+        sop_notes: "Safety-critical pressure containment failure (always_critical). Immediate line rejection required."
+      dent:
+        description: "Polymer container wall buckling or vacuum paneling distortion."
+        always_critical: false
+        max_area_percent: 1.5
+        max_aspect_ratio: 3.5
+        severity_thresholds:
+          minor_max_area: 1.50
+          major_max_area: 4.00
+        default_action:
+          minor: "pass"
+          major: "rework"
+          critical: "escalate"
+        sop_notes: "Audit blow-molding thermal profile if consecutive units exceed 1.5% wall distortion."
