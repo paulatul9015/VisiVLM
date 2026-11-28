@@ -55,7 +55,7 @@ if (DIST_DIR / "assets").is_dir():
 service = InspectionService()
 
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def root() -> Response:
     index_html = DIST_DIR / "index.html"
     if index_html.is_file():
